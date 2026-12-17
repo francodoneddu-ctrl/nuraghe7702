@@ -1,6 +1,6 @@
 # EIP-7702 and auth migrations: the legacy-key problem
 
-*Technical note — WalletGuard project — December 2026 (revised 4 Dec 2026)*
+*Technical note — Nuraghe7702 project — December 2026 (revised 4 Dec 2026)*
 *Author: Francesco Doneddu (solidity.verify@icloud.com)*
 
 ## Versions this note refers to
@@ -27,7 +27,7 @@ contract.
 This note describes one structural limit of that path and what can be tested
 today. It does **not** claim that any wallet is broken, it does **not** claim
 that ECDSA/secp256k1 has been broken (the NSA release names no algorithm), and
-WalletGuard is **not** a protection against quantum attacks.
+Nuraghe7702 is **not** a protection against quantum attacks.
 
 ## The limit
 
@@ -66,7 +66,7 @@ authorization has, by doing so, exposed its public key (it is recoverable from
 the signature). Whether and when ECDSA becomes breakable is **not** established
 by any public source cited here.
 
-## What WalletGuard can and cannot do
+## What Nuraghe7702 can and cannot do
 
 | Can | Cannot |
 |---|---|
@@ -121,4 +121,4 @@ point 5 is checked case by case on a local Prague chain during a review.
 
 Scoped reviews of EIP-7702 authorization flows and signing policies:
 Francesco Doneddu — solidity.verify@icloud.com
-Repository: https://github.com/francodoneddu-ctrl/walletguard
+Repository: https://github.com/francodoneddu-ctrl/nuraghe7702

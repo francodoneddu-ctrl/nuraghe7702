@@ -1,4 +1,22 @@
-# Wallet Guard — v1.5 (analizzatore + casello RPC) + demo EIP-7702 su chain locale
+# Nuraghe7702 — v1.5 (analizzatore + casello RPC) + demo EIP-7702 su chain locale
+
+*Già WalletGuard, rinominato il 17 dicembre 2026.*
+
+Il nuraghe è la torre di pietra che si erge sulla Sardegna da più di tremila
+anni. Il progetto ne prende il nome e il compito: stare di guardia **prima**
+della firma.
+
+> **Non è la campagna di phishing "WalletGuard".** Il 25 novembre 2026 dei
+> truffatori hanno usato il nome WalletGuard per attaccare oltre 200 progetti
+> crypto e rubare seed phrase ([rapporto di OpenSourceMalware](https://opensourcemalware.com/blog/walletguard-phishing-campaign)).
+> Questo progetto non ha alcun legame con quella campagna, e per questo non ne
+> porta più il nome. Non chiede mai seed phrase, chiavi private o file
+> keystore, e non è pubblicato su npm o PyPI: un pacchetto chiamato
+> `walletguard` o `walletguard-cli` non è nostro. Controlla le autorizzazioni
+> EIP-7702; **non** rileva il phishing delle seed phrase.
+>
+> Il modulo Python nel repository si chiama ancora `walletguard`, così i
+> comandi esistenti continuano a funzionare.
 
 Analizzatore **difensivo** di richieste wallet. Riceve una richiesta
 sintetica (già decodificata), applica le regole del catalogo e
@@ -31,7 +49,7 @@ scende a WARN, mai ad ALLOW.
   del delegato richiesto e del delegato corrente.
 - **Demo difensiva end-to-end** (`demo_e2e/`, 25 nov 2026): su una
   chain **locale** Anvil in modalità Prague, un wallet simulato chiede a
-  WalletGuard il verdetto prima di firmare un'autorizzazione EIP-7702
+  Nuraghe7702 il verdetto prima di firmare un'autorizzazione EIP-7702
   verso un delegato non approvato e la blocca. Dettagli più sotto.
 - **Struttura pronta (stub coerenti):** approvazioni (`S1.3`, `S1.4`),
   trasferimenti/poisoning (`S1.5`, `S1.6`), firme off-chain (Gruppo 2),
@@ -42,7 +60,7 @@ scende a WARN, mai ad ALLOW.
 ## Struttura
 
 ```
-WalletGuard/
+nuraghe7702/
   LEGGIMI.md
   pyproject.toml
   analizza.py                  demo da riga di comando
@@ -100,7 +118,7 @@ ancora esempi, da sostituire con dati realmente verificati.
 ## Installazione e test (su Mac)
 
 ```
-cd WalletGuard
+cd nuraghe7702
 python3 -m venv .venv
 .venv/bin/python -m pip install -e ".[test]"
 .venv/bin/python -m pytest -q
@@ -161,7 +179,7 @@ in allowlist). È il comportamento voluto; i test usano la fixture.
 `authority_current_code` può valere `"empty"`, `"other"`, oppure
 `{"delegation": "0x.."}`. `delegate_code` (v1.4) è il bytecode
 **runtime** del delegato richiesto, come restituito da `eth_getCode`:
-WalletGuard ne calcola keccak256 e lo confronta con il codehash
+Nuraghe7702 ne calcola keccak256 e lo confronta con il codehash
 dell'allowlist. Ogni campo di `context` può mancare: in tal caso il
 controllo relativo scende a WARN.
 
@@ -187,7 +205,7 @@ distrugge contratti (verificato sul bytecode disassemblato).
 | E | EOA già delegato; passaggio a un delegato **non** approvato | BLOCK prima della firma |
 
 La fase C serve a rendere credibile il blocco: dimostra che, senza
-WalletGuard, la stessa autorizzazione sarebbe stata applicata sulla
+Nuraghe7702, la stessa autorizzazione sarebbe stata applicata sulla
 chain locale.
 
 ### Comandi
@@ -202,7 +220,7 @@ foundryup --install 1.7.1
 In alternativa, con Node installato:
 `npm install -g @foundry-rs/anvil@1.7.1 @foundry-rs/cast@1.7.1`.
 
-Poi, dalla cartella WalletGuard:
+Poi, dalla cartella Nuraghe7702:
 
 ```
 .venv/bin/python demo_e2e/demo_7702.py
@@ -349,10 +367,10 @@ comportamento della firma parziale è coperto in
 ### Verifica sull'EVM (fase F della demo)
 
 Con il delegato approvato, così che l'unico problema sia la forma,
-ogni variante viene analizzata da WalletGuard e poi inviata comunque ad
+ogni variante viene analizzata da Nuraghe7702 e poi inviata comunque ad
 Anvil su uno snapshot annullato subito dopo:
 
-| Variante | WalletGuard | EVM Prague |
+| Variante | Nuraghe7702 | EVM Prague |
 |---|---|---|
 | canonica (controllo) | ALLOW | applica la delega (fase C/D) |
 | `s` alto | BLOCK | scarta |
@@ -369,22 +387,22 @@ non del nodo.
 ### Limiti rimasti
 
 - **Delegare all'indirizzo zero** (`0x000…0`) per lo standard non è
-  un'autorizzazione malformata: cancella la delega. WalletGuard oggi la
+  un'autorizzazione malformata: cancella la delega. Nuraghe7702 oggi la
   tratta come un qualsiasi delegato fuori allowlist (BLOCK). Trattarla
   come revoca, con un verdetto diverso, è una scelta da decidere: non
   l'ho cambiata.
-- **Più tuple nella stessa transazione:** WalletGuard analizza una
+- **Più tuple nella stessa transazione:** Nuraghe7702 analizza una
   autorizzazione per volta. Lo standard dice che con più tuple della
   stessa autorità vale l'ultima valida; questo caso non è modellato.
 - **Lista di autorizzazioni vuota** (transazione invalida per lo
-  standard): fuori perimetro, perché WalletGuard analizza la singola
+  standard): fuori perimetro, perché Nuraghe7702 analizza la singola
   tupla e non la transazione.
 - **Fase F, nonce 2^64 − 1:** l'EVM scarta la tupla, ma nella prova il
   nonce reale dell'account è diverso, quindi il rifiuto può dipendere
   anche dal passo 6. La regola resta comunque del passo 2 dello
   standard.
 - **Formato JSON** (interi veri, stringhe `0x`, chiavi ammesse,
-  checksum): sono scelte di WalletGuard, non dello standard. Un
+  checksum): sono scelte di Nuraghe7702, non dello standard. Un
   integratore che produce altri formati (es. interi come stringhe
   decimali) verrà bloccato finché non si adegua.
 - Le prove sono state eseguite su Linux; sul Mac vanno ripetute.
@@ -473,7 +491,7 @@ il caricamento è rigoroso e il vecchio formato "solo indirizzi" viene
 rifiutato.
 
 ALLOW sul delegato è possibile solo se tutti e tre corrispondono. Il
-codehash è calcolato da WalletGuard sul bytecode ricevuto nel campo
+codehash è calcolato da Nuraghe7702 sul bytecode ricevuto nel campo
 `context.delegate_code`: un hash dichiarato dal chiamante non viene
 accettato.
 
@@ -607,7 +625,7 @@ del casello invece di quello del nodo:
 
 | Richiesta del wallet | Cosa fa il casello |
 | --- | --- |
-| `eth_sendRawTransaction` con transazione **tipo 0x04** (EIP-7702) | decodifica la authorization list, legge dal nodo chain, nonce e codice dell'autorità e il bytecode del delegato, analizza ogni tupla con WalletGuard. **Inoltra solo se tutte sono ALLOW**, altrimenti risponde con errore `-32003` e i motivi: la transazione non arriva mai al nodo |
+| `eth_sendRawTransaction` con transazione **tipo 0x04** (EIP-7702) | decodifica la authorization list, legge dal nodo chain, nonce e codice dell'autorità e il bytecode del delegato, analizza ogni tupla con Nuraghe7702. **Inoltra solo se tutte sono ALLOW**, altrimenti risponde con errore `-32003` e i motivi: la transazione non arriva mai al nodo |
 | `eth_sendRawTransaction` di altri tipi | inoltra (fuori dal perimetro EIP-7702) |
 | `eth_sendTransaction` con `authorizationList` | **rifiuta**: firmerebbe il nodo e la guardia non potrebbe verificare la firma prima dell'invio |
 | altri `eth_*`, `net_*`, `web3_*` | inoltra |
@@ -735,7 +753,7 @@ I metadati (`context.delegate_proxy`: implementazione, suo bytecode,
 autorità di upgrade) li fornisce chi costruisce la richiesta. Il casello
 v1.5 non li legge ancora: per i proxy riconosciuti respinge (fail-closed).
 
-**Che cosa verifica il codice e che cosa riceve.** WalletGuard lavora
+**Che cosa verifica il codice e che cosa riceve.** Nuraghe7702 lavora
 offline: tutto il contesto arriva dalla richiesta. Il codice verifica la
 coerenza dei dati ricevuti (keccak del bytecode del delegato e
 dell'implementazione contro l'allowlist, classe del bytecode, indirizzo
@@ -799,9 +817,9 @@ in `eip7702.py`.
 
 ## v1.7.0 — S1.2 e S1.3: chi controlla l'account dopo la firma (12 dic 2026)
 
-![WalletGuard v1.7](docs/walletguard_v17_it.png)
+![Nuraghe7702 v1.7](docs/nuraghe7702_v17_it.png)
 
-*(Versione inglese: `docs/walletguard_v17_en.png`.)*
+*(Versione inglese: `docs/nuraghe7702_v17_en.png`.)*
 
 Domanda a cui risponde la v1.7: **«dopo questa firma, chi oltre al
 proprietario può controllare il wallet?»**. S1.1c giudica se il puntatore
@@ -832,7 +850,7 @@ giudizio passa a S1.2 (prima era sempre WARN).
 
 1. **Storage residuo.** Con la 7702 cambiare delegato non cancella lo
    storage dell'account: il nuovo codice eredita owner, moduli e slot
-   EIP-1967 scritti dai delegati precedenti. WalletGuard usa lo storage
+   EIP-1967 scritti dai delegati precedenti. Nuraghe7702 usa lo storage
    root dell'account (`eth_getProof`): trie vuoto → nessun residuo;
    storage non vuoto con delega diversa → mai ALLOW, e BLOCK se uno slot
    letto dal nuovo codice contiene un indirizzo estraneo o uno slot
@@ -897,7 +915,7 @@ da una transazione 0x04 diretta all'account stesso.
   `storage_7702.py`, `tests/test_v17_s12_s13.py` (34 test),
   `demo_e2e/demo_residuo.py`, `ResiduoDemo.sol`, `artifacts_residuo.json`,
   `AVVIA_DEMO_RESIDUO.command`, `LEGGIMI_demo_residuo.md`,
-  `docs/walletguard_v17_en.png`, `docs/walletguard_v17_it.png`
+  `docs/nuraghe7702_v17_en.png`, `docs/nuraghe7702_v17_it.png`
 - modificati: `detectors/eip7702.py` (aggancio di S1.2 e S1.3),
   `detectors/proxy_7702.py` (ritocco sopra), `rpc_guard.py` (lettura
   storage e `init_call`), `demo_e2e/demo_7702.py` (lettura storage),

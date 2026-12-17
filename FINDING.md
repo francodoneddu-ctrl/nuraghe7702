@@ -1,5 +1,8 @@
 # Boundary case: WalletGuard v1.4 and upgradeable beacon/proxy delegates (EIP-7702)
 
+> The project described here as WalletGuard is now called **Nuraghe7702**. It has
+> no connection with the [phishing campaign](https://opensourcemalware.com/blog/walletguard-phishing-campaign) of the same name.
+
 **Author:** Francesco Doneddu
 **Component:** WalletGuard v1.4 — EIP-7702 delegate allowlist (`walletguard/detectors/eip7702.py`)
 **Status:** documented boundary of v1.4/v1.5, reproducible locally. **Addressed (unreleased, proposed v1.6.0) by signal S1.1c** — see "Resolution" below.

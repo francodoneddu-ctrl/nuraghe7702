@@ -1,6 +1,24 @@
-# WalletGuard
+# Nuraghe7702
 
-[![verify](https://github.com/francodoneddu-ctrl/walletguard/actions/workflows/verify.yml/badge.svg)](https://github.com/francodoneddu-ctrl/walletguard/actions/workflows/verify.yml)
+*Formerly WalletGuard, renamed on 17 December 2026.*
+
+The nuraghe is the stone tower that has stood over Sardinia for more than
+three thousand years. This project takes its name and its job: stand guard
+**before** the signature.
+
+> **Not the "WalletGuard" phishing campaign.** On 25 November 2026 scammers
+> used the name WalletGuard to attack more than 200 crypto repositories and
+> steal seed phrases ([OpenSourceMalware report](https://opensourcemalware.com/blog/walletguard-phishing-campaign)).
+> This project has no connection with that campaign, which is why it no longer
+> carries the name. It never asks for a seed phrase, a private key or a
+> keystore file, and it is not published on npm or PyPI: any package called
+> `walletguard` or `walletguard-cli` is not ours. It checks EIP-7702
+> authorizations; it does **not** detect seed-phrase phishing.
+>
+> The Python module inside the repository is still called `walletguard`, so
+> existing commands keep working.
+
+[![verify](https://github.com/francodoneddu-ctrl/nuraghe7702/actions/workflows/verify.yml/badge.svg)](https://github.com/francodoneddu-ctrl/nuraghe7702/actions/workflows/verify.yml)
 
 A defensive analyzer for EIP-7702 authorization requests. It looks at an
 authorization **before** it is signed or broadcast and returns a verdict —
@@ -49,7 +67,7 @@ The final verdict is the most severe signal.
 Every allowlist entry binds three values: `chain_id`, delegate `address` and
 `codehash`, where the codehash is keccak256 of the **runtime** bytecode (what
 `eth_getCode` / `EXTCODEHASH` return) — not of the address, the source, the
-creation bytecode or the `0xef0100…` delegation indicator. WalletGuard
+creation bytecode or the `0xef0100…` delegation indicator. Nuraghe7702
 computes the hash itself from the bytecode passed in the request; a codehash
 asserted by the caller is not accepted. Same address with different bytecode
 is `BLOCK`.
@@ -106,7 +124,7 @@ Foundry pinned to 1.7.1).
 
 Requires Foundry (`anvil`, `cast`; verified with 1.7.1). The script starts its
 own Anvil on `127.0.0.1`, no fork, no external RPC, test-only keys, an
-unfunded fictitious account. A simulated wallet asks WalletGuard before
+unfunded fictitious account. A simulated wallet asks Nuraghe7702 before
 signing and before sending:
 
 - delegation to an unapproved delegate → `BLOCK`, no signature produced;
@@ -167,9 +185,9 @@ transactions are analyzed; tested with `cast`, not yet with MetaMask or Rabby.
 
 ## v1.7 — who controls the account after signing?
 
-![WalletGuard v1.7](docs/walletguard_v17_en.png)
+![Nuraghe7702 v1.7](docs/nuraghe7702_v17_en.png)
 
-*(Italian version: [docs/walletguard_v17_it.png](docs/walletguard_v17_it.png).)*
+*(Italian version: [docs/nuraghe7702_v17_it.png](docs/nuraghe7702_v17_it.png).)*
 
 S1.1c asks whether the code pointer can change. v1.7 asks a wider question:
 **after this signature, who other than the owner can move the funds?**
@@ -192,7 +210,7 @@ Anything else stays below `ALLOW` even when today's target is benign.
 1. *Leftover storage.* Changing or revoking a delegation does **not** clear
    the account's storage. A clean, immutable, verified delegate still reads
    the owner, modules or EIP-1967 slots that earlier delegates wrote.
-   WalletGuard checks the account's storage root (`eth_getProof`): empty
+   Nuraghe7702 checks the account's storage root (`eth_getProof`): empty
    trie → no leftovers; non-empty storage with a different delegate → never
    `ALLOW`, and `BLOCK` if a slot the new code reads holds a foreign
    address or an EIP-1967 slot is already set.
@@ -221,7 +239,7 @@ from a 0x04 transaction sent to the account itself.
 funds): a clean wallet (`CleanWallet`, allowlisted, no `DELEGATECALL`)
 after a revoked malicious delegation, and on a fresh account without atomic
 initialize. Without S1.3 the balance goes 10 → 0 ETH in both cases; with
-WalletGuard v1.7 the authorization is blocked before broadcast and the
+Nuraghe7702 v1.7 the authorization is blocked before broadcast and the
 balance stays 10 ETH. Result: `TUTTO OK (4/4)`.
 
 Verdict changes (intentional): a delegate that reads storage without a

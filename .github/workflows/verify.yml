@@ -23,7 +23,7 @@ jobs:
         with:
           version: v1.7.1
 
-      - name: Install WalletGuard
+      - name: Install Nuraghe7702
         run: python -m pip install -e ".[test]"
 
       - name: Verify (offline tests + Anvil Prague end-to-end demo)

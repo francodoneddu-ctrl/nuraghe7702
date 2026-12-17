@@ -1,6 +1,6 @@
 # Unlabeled EIP-7702 address-poisoning infrastructure on Ethereum mainnet
 
-Reporter: Francesco Doneddu (solidity.verify@icloud.com) — independent security researcher, author of WalletGuard (https://github.com/francodoneddu-ctrl/walletguard).
+Reporter: Francesco Doneddu (solidity.verify@icloud.com) — independent security researcher, author of Nuraghe7702 (https://github.com/francodoneddu-ctrl/nuraghe7702).
 Data: census of all EIP-7702 authorizations in blocks 26,515,053 – 26,565,452 (about 7 days, ending 5 Dec 2026), read-only, from a public node. Current state read on 6 Dec 2026.
 
 ## Summary
@@ -39,7 +39,7 @@ Victim: 0x634e3C53a4e6494Ff1A079BAa82b59e4239434f1.
 
 ## How the controller gating was established
 
-Runtime bytecode of both delegates (unverified): a single batch-execution entry point that reverts unless `msg.sender` equals the hard-coded controller, then performs caller-supplied CALLs. Zero balance, no source code published. Method and census script: https://github.com/francodoneddu-ctrl/walletguard (detector S1.1c) — census tool available on request.
+Runtime bytecode of both delegates (unverified): a single batch-execution entry point that reverts unless `msg.sender` equals the hard-coded controller, then performs caller-supplied CALLs. Zero balance, no source code published. Method and census script: https://github.com/francodoneddu-ctrl/nuraghe7702 (detector S1.1c) — census tool available on request.
 
 ## Requested action
 
