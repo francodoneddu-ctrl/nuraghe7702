@@ -150,7 +150,7 @@ def test_una_tupla_cattiva_respinge_tutta_la_tx(guard, nodo):
                    firma_auth(altra, IGNOTO, 0)])
     out = guard.gestisci(rpc("eth_sendRawTransaction", raw))
     assert out["error"]["code"] == ERR_RESPINTA
-    assert [e["verdict"] for e in out["error"]["data"]["walletguard"]] == \
+    assert [e["verdict"] for e in out["error"]["data"]["nuraghe7702"]] == \
         ["ALLOW", "BLOCK"]
     assert nodo.inviate == []
 

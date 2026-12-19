@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Demo end-to-end del casello RPC WalletGuard (v1.5) su chain locale Prague.
+Demo end-to-end del casello RPC Nuraghe7702 (v1.5) su chain locale Prague.
 
 Cosa dimostra
 -------------
@@ -109,7 +109,7 @@ def main() -> int:
         guard = RpcGuard(upstream_locale(nodo), store, _logger(str(log_path)),
                          conti=[eoa])
         srv, casello = avvia_in_thread(guard)
-        print(f"Casello WalletGuard: {casello} -> nodo {nodo}")
+        print(f"Casello Nuraghe7702: {casello} -> nodo {nodo}")
         v.check("Il wallet vede la stessa chain attraverso il casello",
                 int(_rpc(casello, "eth_chainId"), 16) == CHAIN_ID)
 
@@ -125,9 +125,9 @@ def main() -> int:
                              "--private-key", EOA_KEY, "--nonce",
                              str(stato0["nonce"]), "--chain", str(CHAIN_ID))
         inviata, msg = _invio_via(cast, casello, firma_ignoto)
-        print("   ", msg.splitlines()[-1][:220] if msg else "")
+        print("   ", msg.splitlines()[-1] if msg else "")
         v.check("G1: il wallet riceve un errore dal casello (BLOCK)",
-                not inviata and "WalletGuard BLOCK" in msg)
+                not inviata and "Nuraghe7702 BLOCK" in msg)
         v.check("G1: nessun blocco nuovo sul nodo",
                 int(_rpc(nodo, "eth_blockNumber"), 16) == blocco0)
         v.check("G1: nonce dello sponsor invariato (la tx non e' mai arrivata)",

@@ -1,5 +1,5 @@
 """
-WalletGuard RPC guard (v1.5) - il "casello" tra un wallet e il nodo.
+Nuraghe7702 RPC guard (v1.5, modulo walletguard) - il "casello" tra un wallet e il nodo.
 
 Un wallet qualunque (MetaMask, Rabby, cast, ...) viene configurato per
 usare questo indirizzo come RPC al posto del nodo. Ogni richiesta JSON-RPC
@@ -237,7 +237,7 @@ class RpcGuard:
             motivi = [s["reason"] for e in esiti for s in e["signals"]
                       if s["verdict"] != "ALLOW"]
             raise Respinta(
-                f"WalletGuard {peggiore.name}: autorizzazione EIP-7702 respinta "
+                f"Nuraghe7702 {peggiore.name}: autorizzazione EIP-7702 respinta "
                 "prima dell'invio. " + " | ".join(motivi), dettagli=esiti)
         return tx, esiti
 
@@ -302,7 +302,7 @@ class RpcGuard:
             self.log({"evento": "RESPINTA", "metodo": method,
                       "motivo": exc.motivo, "esiti": exc.dettagli})
             out = _errore(rid, ERR_RESPINTA, exc.motivo,
-                          {"walletguard": exc.dettagli})
+                          {"nuraghe7702": exc.dettagli})
         except _MetodoNonAmmesso as exc:
             self.log({"evento": "METODO_RIFIUTATO", "metodo": method})
             out = _errore(rid, ERR_METODO, str(exc))
@@ -317,7 +317,7 @@ class RpcGuard:
     def _instrada(self, method: str, params: list) -> Any:
         if not method.startswith(METODI_INOLTRABILI):
             raise _MetodoNonAmmesso(
-                f"Metodo '{method}' non ammesso dal casello WalletGuard.")
+                f"Metodo '{method}' non ammesso dal casello Nuraghe7702.")
         if method.startswith("eth_sendRawTransaction"):
             if not params or not isinstance(params[0], str) \
                     or not params[0].startswith("0x") or len(params[0]) < 4:
@@ -462,7 +462,7 @@ def _logger(path: Optional[str]) -> Callable[[dict], None]:
 
 
 def main(argv: Optional[list] = None) -> int:
-    p = argparse.ArgumentParser(description="Casello RPC WalletGuard (v1.5)")
+    p = argparse.ArgumentParser(description="Casello RPC Nuraghe7702 (v1.5)")
     p.add_argument("--upstream", required=True,
                    help="URL del nodo locale, es. http://127.0.0.1:8545")
     p.add_argument("--port", type=int, default=8546)
@@ -482,7 +482,7 @@ def main(argv: Optional[list] = None) -> int:
     guard = RpcGuard(upstream_locale(a.upstream), store, _logger(a.log),
                      conti=a.conti)
     srv = crea_server(guard, "127.0.0.1", a.port)
-    print(f"Casello WalletGuard in ascolto su http://127.0.0.1:{a.port} -> "
+    print(f"Casello Nuraghe7702 in ascolto su http://127.0.0.1:{a.port} -> "
           f"{a.upstream} (allowlist: {store.delegates_source})", flush=True)
     try:
         srv.serve_forever()

@@ -186,7 +186,7 @@ a local node.
 End-to-end proof, `demo_e2e/demo_casello.py`: a real client (Foundry `cast`)
 signs and sends through the guard to a local Anvil Prague node.
 
-- unapproved delegate → the wallet gets `WalletGuard BLOCK`; no new block,
+- unapproved delegate → the wallet gets `Nuraghe7702 BLOCK`; no new block,
   sponsor nonce and account code unchanged;
 - **control branch** (same transaction sent straight to the node, on a
   reverted snapshot): the delegation is really applied;

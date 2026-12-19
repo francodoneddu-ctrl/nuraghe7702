@@ -660,7 +660,7 @@ punta al casello, che inoltra a un Anvil Prague locale.
 
 | Fase | Esito verificato |
 | --- | --- |
-| G1 delega a contratto **non** approvato | il wallet riceve "WalletGuard BLOCK"; nessun blocco nuovo, nonce dello sponsor invariato, EOA invariato |
+| G1 delega a contratto **non** approvato | il wallet riceve "Nuraghe7702 BLOCK"; nessun blocco nuovo, nonce dello sponsor invariato, EOA invariato |
 | G2 **controllo**: stessa transazione direttamente al nodo (snapshot annullato) | la delega viene applicata davvero: il blocco del casello ha un effetto reale |
 | G3 delega al contratto verificato (chain + indirizzo + codehash) | inoltrata, minata, delega applicata on-chain |
 | G3b stessa delega firmata da un account non protetto | BLOCK |
