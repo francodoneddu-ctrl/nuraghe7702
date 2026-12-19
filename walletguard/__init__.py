@@ -1,4 +1,4 @@
-"""Wallet Guard - analizzatore difensivo di richieste wallet (v1 offline)."""
+"""Nuraghe7702 - analizzatore difensivo di richieste wallet (v1 offline)."""
 
 from .analyzer import analyze
 from .data_store import DataStore

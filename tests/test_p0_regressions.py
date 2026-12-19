@@ -1,4 +1,4 @@
-"""Test di regressione per le anomalie P0-1 e P0-2 (WalletGuard v1.3).
+"""Test di regressione per le anomalie P0-1 e P0-2 (Nuraghe7702 v1.3).
 
 P0-1: un delegato richiesto NON in allowlist deve dare BLOCK in ogni ramo,
       anche quando manca o non e' riconoscibile il codice corrente

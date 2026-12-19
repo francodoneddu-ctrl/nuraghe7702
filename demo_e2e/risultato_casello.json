@@ -80,7 +80,7 @@
     {
       "verifica": "G5: anvil_setCode rifiutato, codice dell'EOA invariato",
       "ok": true,
-      "dettaglio": "anvil_setCode: {'code': -32601, 'message': \"Metodo 'anvil_setCode' non ammesso dal casello WalletGuard.\"}"
+      "dettaglio": "anvil_setCode: {'code': -32601, 'message': \"Metodo 'anvil_setCode' non ammesso dal casello Nuraghe7702.\"}"
     },
     {
       "verifica": "G5: evm_snapshot rifiutato",

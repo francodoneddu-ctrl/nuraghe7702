@@ -71,7 +71,7 @@ e codehash coincidono con una voce dell'allowlist:
   - bytecode del delegato mancante o malformato     -> WARN (contesto
                                                        insufficiente)
   - keccak256(bytecode) diverso dal codehash atteso -> BLOCK
-L'hash viene calcolato qui dal bytecode ricevuto nel contesto: WalletGuard
+L'hash viene calcolato qui dal bytecode ricevuto nel contesto: Nuraghe7702
 non si fida di un codehash dichiarato dal chiamante. Resta offline: chi
 compila la richiesta (wallet, demo) e' responsabile di leggere il bytecode
 dalla rete (eth_getCode).

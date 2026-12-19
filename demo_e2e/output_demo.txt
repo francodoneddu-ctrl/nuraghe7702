@@ -15,26 +15,26 @@ Fase A - richiesta di delega a un delegato non approvato, PRIMA della firma
   [OK] Fase A: stato dell'EOA invariato
 
 Fase B - stessa autorizzazione gia' firmata (es. fornita da una dApp), PRIMA dell'invio
-  [OK] Fase B: digest/recupero WalletGuard coerente con cast - autorita' recuperata 0x0e98904CECC1ce3525E5D3Cdde844b45835dEbac
+  [OK] Fase B: digest/recupero Nuraghe7702 coerente con cast - autorita' recuperata 0x0e98904CECC1ce3525E5D3Cdde844b45835dEbac
     S1.1 BLOCK: Delegato richiesto (0x5FbDB2315678afecb367f032d93F642f64180aa3) non in allowlist: blocco predefinito verso delegati non verificati.
   [OK] Fase B: verdetto BLOCK prima dell'invio
   [OK] Fase B: nessuna transazione inviata, stato invariato
   [OK] Fase B: autorita' firmataria diversa dall'EOA -> BLOCK
 
-Fase C - CONTROLLO senza WalletGuard (snapshot poi annullato): cosa sarebbe successo
+Fase C - CONTROLLO senza Nuraghe7702 (snapshot poi annullato): cosa sarebbe successo
   [OK] Fase C: EVM Prague applica davvero la delega 7702 - code 0xef01005fbdb2315678afecb367f032d93f642f64180aa3
   [OK] Fase C: il delegato scrive il marcatore nello storage dell'EOA
   [OK] Fase C: nessun movimento di fondi
   [OK] Fase C: snapshot annullato, EOA tornato allo stato iniziale
 
-Fase F - autorizzazioni MALFORMATE con delegato approvato: WalletGuard le blocca, l'EVM Prague le scarta
+Fase F - autorizzazioni MALFORMATE con delegato approvato: Nuraghe7702 le blocca, l'EVM Prague le scarta
   [OK] Fase F: la variante canonica e' ALLOW (controllo)
-  [OK] Fase F: s alto (n - s, y invertito) -> WalletGuard BLOCK, EVM la scarta - WalletGuard BLOCK, delega applicata dall'EVM: False
-  [OK] Fase F: y_parity = 2 -> WalletGuard BLOCK, EVM la scarta - WalletGuard BLOCK, delega applicata dall'EVM: False
-  [OK] Fase F: r = 0 -> WalletGuard BLOCK, EVM la scarta - WalletGuard BLOCK, delega applicata dall'EVM: False
-  [OK] Fase F: s = 0 -> WalletGuard BLOCK, EVM la scarta - WalletGuard BLOCK, delega applicata dall'EVM: False
-  [OK] Fase F: r >= n -> WalletGuard BLOCK, EVM la scarta - WalletGuard BLOCK, delega applicata dall'EVM: False
-  [OK] Fase F: nonce = 2^64 - 1 -> WalletGuard BLOCK, EVM la scarta - WalletGuard BLOCK, delega applicata dall'EVM: False
+  [OK] Fase F: s alto (n - s, y invertito) -> Nuraghe7702 BLOCK, EVM la scarta - Nuraghe7702 BLOCK, delega applicata dall'EVM: False
+  [OK] Fase F: y_parity = 2 -> Nuraghe7702 BLOCK, EVM la scarta - Nuraghe7702 BLOCK, delega applicata dall'EVM: False
+  [OK] Fase F: r = 0 -> Nuraghe7702 BLOCK, EVM la scarta - Nuraghe7702 BLOCK, delega applicata dall'EVM: False
+  [OK] Fase F: s = 0 -> Nuraghe7702 BLOCK, EVM la scarta - Nuraghe7702 BLOCK, delega applicata dall'EVM: False
+  [OK] Fase F: r >= n -> Nuraghe7702 BLOCK, EVM la scarta - Nuraghe7702 BLOCK, delega applicata dall'EVM: False
+  [OK] Fase F: nonce = 2^64 - 1 -> Nuraghe7702 BLOCK, EVM la scarta - Nuraghe7702 BLOCK, delega applicata dall'EVM: False
   [OK] Fase F: EOA invariato dopo le prove
 
 Fase D - stesso flusso con l'allowlist DEMO verificata (data/delegates_verificati_demo.json: chain, indirizzo, codehash)

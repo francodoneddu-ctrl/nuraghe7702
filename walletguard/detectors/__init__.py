@@ -1,4 +1,4 @@
-"""Detector di Wallet Guard, uno per gruppo del catalogo.
+"""Detector di Nuraghe7702, uno per gruppo del catalogo.
 
 In v1 e' implementato per intero solo il detector EIP-7702 (eip7702.py,
 segnali S1.1 e S1.1b). Gli altri moduli espongono la stessa firma

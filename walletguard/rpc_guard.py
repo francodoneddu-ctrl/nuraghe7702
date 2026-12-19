@@ -7,7 +7,7 @@ passa di qui:
 
   - eth_sendRawTransaction (e varianti eth_sendRawTransaction*) con una
     transazione di tipo 0x04 (EIP-7702): la authorization list viene
-    decodificata, ogni tupla e' analizzata da WalletGuard con il contesto
+    decodificata, ogni tupla e' analizzata da Nuraghe7702 con il contesto
     letto dal nodo in quel momento (chain, nonce e codice dell'autorita',
     bytecode del delegato). Solo se TUTTE le tuple sono ALLOW la
     transazione viene inoltrata al nodo; altrimenti viene respinta con un
@@ -80,7 +80,7 @@ Upstream = Callable[[str, list], Any]
 
 class Respinta(Exception):
     """La transazione non deve arrivare al nodo. `result` e' il Result
-    di WalletGuard (se c'e'), `motivo` il testo per il wallet."""
+    di Nuraghe7702 (se c'e'), `motivo` il testo per il wallet."""
 
     def __init__(self, motivo: str, result: Optional[Result] = None,
                  dettagli: Optional[list] = None) -> None:

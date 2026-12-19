@@ -21,8 +21,8 @@ la delega: il codice torna vuoto, **lo storage no**. Quando passa a
 
 | Run | Guardia | Verdetto | Saldo |
 |---|---|---|---|
-| A | WalletGuard senza S1.3 (= v1.6 + S1.2) | ALLOW | 10 → 0 ETH |
-| B | WalletGuard v1.7 (S1.3) | BLOCK prima dell'invio | 10 → 10 ETH |
+| A | Nuraghe7702 senza S1.3 (= v1.6 + S1.2) | ALLOW | 10 → 0 ETH |
+| B | Nuraghe7702 v1.7 (S1.3) | BLOCK prima dell'invio | 10 → 10 ETH |
 
 **Caso 2 — initialize rubato (account nuovo).** La vittima delega a
 `CleanWallet` senza inizializzarlo nella stessa transazione; l'attaccante
@@ -30,8 +30,8 @@ chiama `initialize` per primo e diventa owner.
 
 | Run | Guardia | Verdetto | Saldo |
 |---|---|---|---|
-| C | WalletGuard senza S1.3 | ALLOW | 10 → 0 ETH |
-| D | WalletGuard v1.7 (S1.3) | BLOCK prima dell'invio | 10 → 10 ETH |
+| C | Nuraghe7702 senza S1.3 | ALLOW | 10 → 0 ETH |
+| D | Nuraghe7702 v1.7 (S1.3) | BLOCK prima dell'invio | 10 → 10 ETH |
 
 Esito atteso: `TUTTO OK (4/4)`. Verificato il 12 dic 2026 con Foundry 1.7.1.
 

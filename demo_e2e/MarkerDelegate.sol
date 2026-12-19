@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.30;
 
-/// @title MarkerDelegate - delegato INNOCUO per la demo WalletGuard (EIP-7702)
+/// @title MarkerDelegate - delegato INNOCUO per la demo Nuraghe7702 (EIP-7702)
 /// @notice Registra solo un marcatore: un contatore nello storage dell'account
 ///         delegante e un evento. Nessuna funzione payable, nessun receive/fallback,
 ///         nessun trasferimento di valore, nessuna chiamata esterna.

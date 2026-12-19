@@ -283,7 +283,7 @@ def test_low_s_segue_le_regole_high_s_block():
     alta = {**a, "s": hex(SECP256K1_N - s), "y_parity": a["y_parity"] ^ 1}
 
     # La variante high-s e' matematicamente equivalente: ecrecover "grezzo"
-    # (senza le regole di WalletGuard) restituisce la STESSA autorita'.
+    # (senza le regole di Nuraghe7702) restituisce la STESSA autorita'.
     digest = _auth_digest(MARKER_CHAIN, MARKER, 7)
     grezzo = keys.Signature(vrs=(alta["y_parity"], int(alta["r"], 16),
                                  int(alta["s"], 16)))

@@ -41,7 +41,7 @@ Regole (conservative: un puntatore modificabile non ottiene mai ALLOW):
        verso moduli scelti a ogni chiamata)
 
 Metadati attesi nel contesto (forniti da chi costruisce la richiesta,
-letti on-chain con eth_getStorageAt / eth_call; WalletGuard li verifica
+letti on-chain con eth_getStorageAt / eth_call; Nuraghe7702 li verifica
 solo per coerenza, non li legge dalla rete):
 
   "delegate_proxy": {

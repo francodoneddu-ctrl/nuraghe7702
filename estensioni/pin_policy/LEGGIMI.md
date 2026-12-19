@@ -1,6 +1,6 @@
 # Estensione `pin_policy` — conto migrato (prototipo separato)
 
-Questa cartella **non fa parte del nucleo** di WalletGuard: il pacchetto
+Questa cartella **non fa parte del nucleo** di Nuraghe7702: il pacchetto
 `walletguard` non la importa, `verify.py` non la esegue e non cambia alcun
 verdetto del nucleo. È un prototipo da valutare, non una funzione rilasciata.
 

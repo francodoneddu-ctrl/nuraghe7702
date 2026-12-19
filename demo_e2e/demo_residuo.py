@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Demo WalletGuard v1.7 (S1.3) - il wallet si svuota anche con un delegato
+Demo Nuraghe7702 v1.7 (S1.3) - il wallet si svuota anche con un delegato
 PULITO, immutabile e verificato. Due casi, su chain locale Prague.
 
 CASO 1 - STORAGE RESIDUO ("ho revocato la delega malevola")
@@ -10,16 +10,16 @@ CASO 1 - STORAGE RESIDUO ("ho revocato la delega malevola")
   (delega verso l'indirizzo zero): il codice dell'account torna vuoto, ma
   lo STORAGE NO. Poi passa a un wallet pulito (CleanWallet, in allowlist,
   nessun DELEGATECALL): il nuovo codice legge l'owner lasciato dal vecchio.
-    RUN A  WalletGuard senza S1.3 (= v1.6 + S1.2): ALLOW -> SALDO 10 -> 0
-    RUN B  WalletGuard v1.7 (S1.3): BLOCK prima dell'invio -> SALDO 10 -> 10
+    RUN A  Nuraghe7702 senza S1.3 (= v1.6 + S1.2): ALLOW -> SALDO 10 -> 0
+    RUN B  Nuraghe7702 v1.7 (S1.3): BLOCK prima dell'invio -> SALDO 10 -> 10
 
 CASO 2 - INITIALIZE RUBATO (account nuovo)
   Una vittima con account vergine delega a CleanWallet senza inizializzarlo
   nella stessa transazione. L'attaccante chiama initialize per primo.
-    RUN C  WalletGuard senza S1.3: ALLOW -> SALDO 10 -> 0
-    RUN D  WalletGuard v1.7 (S1.3): BLOCK prima dell'invio -> SALDO 10 -> 10
+    RUN C  Nuraghe7702 senza S1.3: ALLOW -> SALDO 10 -> 0
+    RUN D  Nuraghe7702 v1.7 (S1.3): BLOCK prima dell'invio -> SALDO 10 -> 10
 
-In tutti i RUN l'autorizzazione viene FIRMATA (cosi' WalletGuard verifica
+In tutti i RUN l'autorizzazione viene FIRMATA (cosi' Nuraghe7702 verifica
 anche la firma), ma viene inviata solo se il verdetto e' ALLOW: e' il
 comportamento del casello RPC (v1.5).
 
@@ -104,7 +104,7 @@ def stampa_segnali(res) -> None:
 def main() -> int:
     anvil, cast = _tool("anvil", "WG_ANVIL"), _tool("cast", "WG_CAST")
     va, vc = _version(anvil), _version(cast)
-    print("WalletGuard v1.7 - SIMULAZIONE in laboratorio chiuso (chain locale, fondi finti)")
+    print("Nuraghe7702 v1.7 - SIMULAZIONE in laboratorio chiuso (chain locale, fondi finti)")
     print(f"Foundry: anvil {'.'.join(map(str, va))}, cast {'.'.join(map(str, vc))}")
     art = json.loads((HERE / "artifacts_residuo.json").read_text())
     attacker = _address(ATTACKER_KEY)
@@ -141,7 +141,7 @@ def main() -> int:
         snap1 = _rpc(url, "evm_snapshot")
 
         # ---------------- RUN A ----------------
-        banner("RUN A  -  WalletGuard senza S1.3 (v1.6 + S1.2)")
+        banner("RUN A  -  Nuraghe7702 senza S1.3 (v1.6 + S1.2)")
         b0 = saldo(url, v1)
         print(f"Saldo vittima prima:  {eth(b0)}")
         signed = firma_auth(cast, url, VITTIMA1_KEY, v1, clean)
@@ -160,7 +160,7 @@ def main() -> int:
                       verdetto_a == Verdict.ALLOW and b0 == FONDO and b1 == 0))
 
         # ---------------- RUN B ----------------
-        banner("RUN B  -  WalletGuard v1.7 (S1.3)")
+        banner("RUN B  -  Nuraghe7702 v1.7 (S1.3)")
         _rpc(url, "evm_revert", snap1)
         b0 = saldo(url, v1)
         print(f"Saldo vittima prima:  {eth(b0)}")
@@ -168,7 +168,7 @@ def main() -> int:
         res, ctx = valuta(url, v1, clean, signed, store)
         print(f"Storage root letto:   {ctx.get('account_storage_root')}  (non vuoto)")
         stampa_segnali(res)
-        print(f"Verdetto WalletGuard: {res.verdict.name}  (autorizzazione trattenuta, mai inviata)")
+        print(f"Verdetto Nuraghe7702: {res.verdict.name}  (autorizzazione trattenuta, mai inviata)")
         if res.verdict == Verdict.ALLOW:
             invia_auth(cast, url, signed)
         b1 = saldo(url, v1)
@@ -181,7 +181,7 @@ def main() -> int:
         _rpc(url, "anvil_setBalance", v2, hex(FONDO))
         snap2 = _rpc(url, "evm_snapshot")
 
-        banner("RUN C  -  WalletGuard senza S1.3 (v1.6 + S1.2)")
+        banner("RUN C  -  Nuraghe7702 senza S1.3 (v1.6 + S1.2)")
         b0 = saldo(url, v2)
         print(f"Saldo vittima prima:  {eth(b0)}")
         signed = firma_auth(cast, url, VITTIMA2_KEY, v2, clean)
@@ -201,14 +201,14 @@ def main() -> int:
         esiti.append(("RUN C: senza S1.3 ALLOW, initialize rubato, fondi drenati",
                       verdetto_c == Verdict.ALLOW and b0 == FONDO and b1 == 0))
 
-        banner("RUN D  -  WalletGuard v1.7 (S1.3)")
+        banner("RUN D  -  Nuraghe7702 v1.7 (S1.3)")
         _rpc(url, "evm_revert", snap2)
         b0 = saldo(url, v2)
         print(f"Saldo vittima prima:  {eth(b0)}")
         signed = firma_auth(cast, url, VITTIMA2_KEY, v2, clean)
         res, _ = valuta(url, v2, clean, signed, store)
         stampa_segnali(res)
-        print(f"Verdetto WalletGuard: {res.verdict.name}  (autorizzazione trattenuta, mai inviata)")
+        print(f"Verdetto Nuraghe7702: {res.verdict.name}  (autorizzazione trattenuta, mai inviata)")
         b1 = saldo(url, v2)
         print(f"Saldo vittima dopo:   {eth(b1)}   <-- INTATTO")
         esiti.append(("RUN D: S1.3 BLOCK prima dell'invio, fondi salvi",

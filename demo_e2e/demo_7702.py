@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Demo difensiva end-to-end di WalletGuard su EIP-7702 (chain locale Prague).
+Demo difensiva end-to-end di Nuraghe7702 su EIP-7702 (chain locale Prague).
 
 Cosa dimostra
 -------------
 Un account FITTIZIO riceve la richiesta di delegare il proprio codice
 (EIP-7702) a un contratto NON approvato. Un "wallet simulato" chiede a
-WalletGuard il verdetto PRIMA di firmare: il verdetto e' BLOCK e la
+Nuraghe7702 il verdetto PRIMA di firmare: il verdetto e' BLOCK e la
 firma non viene prodotta. La stessa autorizzazione, firmata comunque
 (caso "autorizzazione gia' firmata ricevuta da una dApp"), viene
 bloccata prima dell'invio. Un ramo di CONTROLLO, senza guardia e
@@ -181,13 +181,13 @@ def _address(priv: str) -> str:
 
 
 # --------------------------------------------------------------------------
-# Contesto dalla chain locale e richieste WalletGuard
+# Contesto dalla chain locale e richieste Nuraghe7702
 # --------------------------------------------------------------------------
 
 def contesto(url: str, eoa: str, delegate: str | None = None) -> dict:
-    """Costruisce il campo 'context' di WalletGuard dallo stato locale.
+    """Costruisce il campo 'context' di Nuraghe7702 dallo stato locale.
     v1.4: con `delegate`, aggiunge il bytecode runtime del delegato letto
-    in quel momento con eth_getCode (WalletGuard ne calcola il codehash)."""
+    in quel momento con eth_getCode (Nuraghe7702 ne calcola il codehash)."""
     code = _rpc(url, "eth_getCode", eoa, "latest").lower()
     if code in ("0x", "0x0"):
         cur = "empty"
@@ -263,7 +263,7 @@ def stato_eoa(url: str, eoa: str) -> dict:
 
 
 # --------------------------------------------------------------------------
-# Wallet simulato: il punto in cui WalletGuard si inserisce
+# Wallet simulato: il punto in cui Nuraghe7702 si inserisce
 # --------------------------------------------------------------------------
 
 class FirmaRifiutata(Exception):
@@ -272,7 +272,7 @@ class FirmaRifiutata(Exception):
 
 def wallet_firma_autorizzazione(cast: str, url: str, req: dict, store,
                                 chiave: str) -> str:
-    """Hook PRE-FIRMA: WalletGuard decide prima che la chiave venga usata.
+    """Hook PRE-FIRMA: Nuraghe7702 decide prima che la chiave venga usata.
 
     BLOCK -> la chiave non viene usata, nessuna firma esiste.
     ALLOW/WARN -> firma, ma la firma resta DENTRO il wallet: il verdetto
@@ -293,7 +293,7 @@ def wallet_invia_autorizzazione(cast: str, url: str, req_firmata: dict,
                                 signed_hex: str, store,
                                 conferma_utente: bool = False) -> dict:
     """Hook PRE-INVIO: sull'autorizzazione firmata (dal wallet o fornita
-    da una dApp) WalletGuard verifica digest, autorita', chain, nonce,
+    da una dApp) Nuraghe7702 verifica digest, autorita', chain, nonce,
     codice corrente e delegato. ALLOW -> invio; WARN -> invio solo con
     conferma esplicita; BLOCK -> la firma viene scartata, nessun invio."""
     res = analyze(req_firmata, store)
@@ -410,7 +410,7 @@ def main() -> int:
                        str(stato0["nonce"]), "--chain", str(CHAIN_ID))
         auth_b = decodifica_auth(signed)
         recuperata = _recover_authority(auth_b)
-        v.check("Fase B: digest/recupero WalletGuard coerente con cast",
+        v.check("Fase B: digest/recupero Nuraghe7702 coerente con cast",
                 recuperata == eoa, f"autorita' recuperata {recuperata}")
         req_b = {"type": "eip7702_authorization", "intended_eoa": eoa,
                  "authorization": auth_b, "context": contesto(url, eoa, delegato)}
@@ -437,7 +437,7 @@ def main() -> int:
                 and any("diversa dall'EOA" in s.reason for s in res_x.signals))
 
         # --- Fase C: controllo SENZA guardia, su snapshot annullato ---------
-        print("\nFase C - CONTROLLO senza WalletGuard (snapshot poi annullato): "
+        print("\nFase C - CONTROLLO senza Nuraghe7702 (snapshot poi annullato): "
               "cosa sarebbe successo")
         snap = _rpc(url, "evm_snapshot")
         _cast(cast, url, "send", "--json", "--private-key", SPONSOR_KEY,
@@ -457,9 +457,9 @@ def main() -> int:
         v.check("Fase C: snapshot annullato, EOA tornato allo stato iniziale",
                 stato_eoa(url, eoa) == stato0)
 
-        # --- Fase F: autorizzazioni malformate, WalletGuard vs EVM ----------
+        # --- Fase F: autorizzazioni malformate, Nuraghe7702 vs EVM ----------
         print("\nFase F - autorizzazioni MALFORMATE con delegato approvato: "
-              "WalletGuard le blocca, l'EVM Prague le scarta")
+              "Nuraghe7702 le blocca, l'EVM Prague le scarta")
         store_f = DataStore.demo_verificati()
         base = decodifica_auth(_cast(cast, url, "wallet", "sign-auth", delegato,
                                      "--private-key", EOA_KEY, "--nonce",
@@ -496,9 +496,9 @@ def main() -> int:
                   "--auth", tupla_hex(a), _sponsor_addr())
             applicata = _rpc(url, "eth_getCode", eoa, "latest") != "0x"
             _rpc(url, "evm_revert", snap)
-            v.check(f"Fase F: {nome} -> WalletGuard BLOCK, EVM la scarta",
+            v.check(f"Fase F: {nome} -> Nuraghe7702 BLOCK, EVM la scarta",
                     res_f.verdict == Verdict.BLOCK and not applicata,
-                    f"WalletGuard {res_f.verdict.name}, delega applicata "
+                    f"Nuraghe7702 {res_f.verdict.name}, delega applicata "
                     f"dall'EVM: {applicata}")
         v.check("Fase F: EOA invariato dopo le prove",
                 stato_eoa(url, eoa) == stato0)

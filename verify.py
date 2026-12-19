@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-WalletGuard — one-command verification (PASS / FAIL).
+Nuraghe7702 — one-command verification (PASS / FAIL).
 
 Runs, in order:
   1. the offline test suite (pytest), which must pass;
@@ -103,7 +103,7 @@ def run_e2e(script: str, result_name: str) -> tuple[str, str]:
 
 def main() -> int:
     require_e2e = "--require-e2e" in sys.argv[1:]
-    print("WalletGuard verification")
+    print("Nuraghe7702 verification")
     t_ok, t_detail = run_tests()
     print(f"  [{'PASS' if t_ok else 'FAIL'}] offline tests: {t_detail}")
     ok = t_ok

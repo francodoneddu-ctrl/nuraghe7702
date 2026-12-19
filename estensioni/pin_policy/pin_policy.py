@@ -1,5 +1,5 @@
 """
-Estensione separata (prototipo) - NON fa parte del nucleo di WalletGuard,
+Estensione separata (prototipo) - NON fa parte del nucleo di Nuraghe7702,
 non e' importata dal pacchetto `walletguard` e non e' attiva di default.
 
 PERIMETRO (leggere prima di usarla):

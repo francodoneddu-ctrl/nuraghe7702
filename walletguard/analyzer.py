@@ -1,5 +1,5 @@
 """
-Analizzatore offline di Wallet Guard (v1.4).
+Analizzatore offline di Nuraghe7702 (v1.4).
 
 Riceve una richiesta sintetica (gia' decodificata) e restituisce un
 Result con verdetto ALLOW/WARN/BLOCK e l'elenco dei segnali.

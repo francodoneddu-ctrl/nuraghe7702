@@ -48,7 +48,7 @@
       "dettaglio": ""
     },
     {
-      "verifica": "Fase B: digest/recupero WalletGuard coerente con cast",
+      "verifica": "Fase B: digest/recupero Nuraghe7702 coerente con cast",
       "ok": true,
       "dettaglio": "autorita' recuperata 0x0e98904CECC1ce3525E5D3Cdde844b45835dEbac"
     },
@@ -93,34 +93,34 @@
       "dettaglio": ""
     },
     {
-      "verifica": "Fase F: s alto (n - s, y invertito) -> WalletGuard BLOCK, EVM la scarta",
+      "verifica": "Fase F: s alto (n - s, y invertito) -> Nuraghe7702 BLOCK, EVM la scarta",
       "ok": true,
-      "dettaglio": "WalletGuard BLOCK, delega applicata dall'EVM: False"
+      "dettaglio": "Nuraghe7702 BLOCK, delega applicata dall'EVM: False"
     },
     {
-      "verifica": "Fase F: y_parity = 2 -> WalletGuard BLOCK, EVM la scarta",
+      "verifica": "Fase F: y_parity = 2 -> Nuraghe7702 BLOCK, EVM la scarta",
       "ok": true,
-      "dettaglio": "WalletGuard BLOCK, delega applicata dall'EVM: False"
+      "dettaglio": "Nuraghe7702 BLOCK, delega applicata dall'EVM: False"
     },
     {
-      "verifica": "Fase F: r = 0 -> WalletGuard BLOCK, EVM la scarta",
+      "verifica": "Fase F: r = 0 -> Nuraghe7702 BLOCK, EVM la scarta",
       "ok": true,
-      "dettaglio": "WalletGuard BLOCK, delega applicata dall'EVM: False"
+      "dettaglio": "Nuraghe7702 BLOCK, delega applicata dall'EVM: False"
     },
     {
-      "verifica": "Fase F: s = 0 -> WalletGuard BLOCK, EVM la scarta",
+      "verifica": "Fase F: s = 0 -> Nuraghe7702 BLOCK, EVM la scarta",
       "ok": true,
-      "dettaglio": "WalletGuard BLOCK, delega applicata dall'EVM: False"
+      "dettaglio": "Nuraghe7702 BLOCK, delega applicata dall'EVM: False"
     },
     {
-      "verifica": "Fase F: r >= n -> WalletGuard BLOCK, EVM la scarta",
+      "verifica": "Fase F: r >= n -> Nuraghe7702 BLOCK, EVM la scarta",
       "ok": true,
-      "dettaglio": "WalletGuard BLOCK, delega applicata dall'EVM: False"
+      "dettaglio": "Nuraghe7702 BLOCK, delega applicata dall'EVM: False"
     },
     {
-      "verifica": "Fase F: nonce = 2^64 - 1 -> WalletGuard BLOCK, EVM la scarta",
+      "verifica": "Fase F: nonce = 2^64 - 1 -> Nuraghe7702 BLOCK, EVM la scarta",
       "ok": true,
-      "dettaglio": "WalletGuard BLOCK, delega applicata dall'EVM: False"
+      "dettaglio": "Nuraghe7702 BLOCK, delega applicata dall'EVM: False"
     },
     {
       "verifica": "Fase F: EOA invariato dopo le prove",

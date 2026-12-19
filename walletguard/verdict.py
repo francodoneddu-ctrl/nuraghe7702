@@ -1,5 +1,5 @@
 """
-Verdetti e aggregazione dei segnali di Wallet Guard.
+Verdetti e aggregazione dei segnali di Nuraghe7702.
 
 Un verdetto ha tre valori, definiti in modo stretto:
 

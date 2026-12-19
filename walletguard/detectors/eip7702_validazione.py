@@ -13,7 +13,7 @@ Ogni regola dichiara la propria origine:
   [secp256k1]  vincolo di ecrecover: y_parity in {0, 1}, 1 <= r < n,
                1 <= s. Verificato su Anvil (Prague, Foundry 1.7.1): tuple
                con y_parity = 2, r = 0, s = 0 o r >= n vengono scartate.
-  [policy]     scelta prudenziale di WalletGuard, NON richiesta dallo
+  [policy]     scelta prudenziale di Nuraghe7702, NON richiesta dallo
                standard (formato dei campi nel JSON, chiavi ammesse,
                checksum EIP-55, firma "tutta o niente").
 
