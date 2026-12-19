@@ -40,6 +40,12 @@ unchanged). Checks G1 and G2 of `demo_e2e/demo_casello.py`, 17/17 on a local
 Prague chain with test funds. The RPC guard acts before broadcast; blocking
 before signature needs a check inside the wallet (see the wallet-hook demo).*
 
+> **Impact:** a report from this research ([Rabby #4433](https://github.com/RabbyHub/Rabby/issues/4433))
+> led to an anti-spoofing recipient check merged into Rabby's Send Token flow on
+> 18 December 2026, desktop ([#4440](https://github.com/RabbyHub/Rabby/pull/4440))
+> and mobile ([rabby-mobile #2602](https://github.com/RabbyHub/rabby-mobile/pull/2602)).
+> Rabby uses its own `checkSpoofing` check, not Nuraghe7702's delegate check.
+
 > **Status:** research demonstrator. Version declared in `pyproject.toml`:
 > **1.7.0** (S1.1c proxy/beacon pointer, S1.2 static ALLOW gate, S1.3
 > account-control checks). No release tag exists yet. Not a product, not a
