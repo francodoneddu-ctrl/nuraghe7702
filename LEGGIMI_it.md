@@ -18,6 +18,16 @@ della firma.
 > Il modulo Python nel repository si chiama ancora `walletguard`, così i
 > comandi esistenti continuano a funzionare.
 
+![Stessa delega EIP-7702, stessa firma: applicata se inviata direttamente al nodo, bloccata con Nuraghe7702](docs/nuraghe7702_g1g2_it.png)
+
+*La stessa autorizzazione EIP-7702 firmata, verso un contratto non approvato.
+Inviata direttamente al nodo viene applicata; inviata attraverso il casello
+Nuraghe7702 viene respinta e non arriva mai al nodo (nessun blocco nuovo,
+nonce e conto invariati). Verifiche G1 e G2 di `demo_e2e/demo_casello.py`,
+17 su 17 su una catena locale Prague con fondi di prova. Il casello agisce
+prima dell'invio; per bloccare prima della firma serve un controllo dentro il
+portafoglio (vedi la demo con l'hook pre-firma).*
+
 Analizzatore **difensivo** di richieste wallet. Riceve una richiesta
 sintetica (già decodificata), applica le regole del catalogo e
 restituisce un verdetto **ALLOW / WARN / BLOCK** con l'elenco dei

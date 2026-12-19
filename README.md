@@ -26,6 +26,15 @@ authorization **before** it is signed or broadcast and returns a verdict —
 **RPC guard**: a JSON-RPC endpoint placed between any wallet and a node that
 drops unapproved EIP-7702 delegations before they reach the network.
 
+![Same EIP-7702 delegation, same signature: applied when sent straight to the node, blocked through Nuraghe7702](docs/nuraghe7702_g1g2_en.png)
+
+*The same signed EIP-7702 authorization, to an unapproved contract. Sent
+straight to the node it is applied; sent through the Nuraghe7702 RPC guard it
+is rejected and never reaches the node (no new block, sender nonce and account
+unchanged). Checks G1 and G2 of `demo_e2e/demo_casello.py`, 17/17 on a local
+Prague chain with test funds. The RPC guard acts before broadcast; blocking
+before signature needs a check inside the wallet (see the wallet-hook demo).*
+
 > **Status:** research demonstrator. Version declared in `pyproject.toml`:
 > **1.7.0** (S1.1c proxy/beacon pointer, S1.2 static ALLOW gate, S1.3
 > account-control checks). No release tag exists yet. Not a product, not a
