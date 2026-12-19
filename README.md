@@ -1,4 +1,9 @@
-# Nuraghe7702
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/nuraghe7702_logo_dark.png">
+    <img src="docs/nuraghe7702_logo_light.png" alt="Nuraghe7702 — The last wall before you sign." width="560">
+  </picture>
+</h1>
 
 *Formerly WalletGuard, renamed on 17 December 2026.*
 
